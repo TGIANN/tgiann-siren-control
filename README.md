@@ -6,6 +6,8 @@ player through entity state bags. Made for [ONX vehicles](https://store.onx.gg/p
 
 Licensed under the [GPL-3.0](LICENSE). Free to use, change and share, also on paid servers.
 
+Get it free on [tgiann.com](https://www.tgiann.com/package/onx-optimized-siren-control); it reaches your [Cfx.re Portal](https://portal.cfx.re) as an asset.
+
 ## Features
 
 - **Keys:** `Q` turns the emergency lights on and off, `Left Alt` the siren, the mouse wheel (or `Y`, picked in the config) changes the tone
