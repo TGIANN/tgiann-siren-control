@@ -7,10 +7,11 @@ lightbarUtilty = { lightbars = {} }
 if not config.sirenControl.lightbar.enabled then return end
 
 local lightbarConfig = config.sirenControl.lightbar
-local lightbars = lightbarUtilty.lightbars ---@type table<number, { entity: number, model: string }> vehicle handle -> local lightbar
-local spawnGen = {} ---@type table<number, number> vehicle handle -> spawn generation, invalidates stale spawns
+--- vehicle handle -> local lightbar
+local lightbars = lightbarUtilty.lightbars
+--- vehicle handle -> spawn generation, invalidates stale spawns
+local spawnGen = {}
 
----@param veh number
 local function deleteLightbar(veh)
     local record = lightbars[veh]
     if not record then return end
@@ -20,9 +21,6 @@ end
 
 ---Spawns the local lightbar and attaches it; the model streams per client,
 ---nothing here touches the network
----@param veh number
----@param model string
----@param gen number
 local function spawnLightbar(veh, model, gen)
     local hash = joaat(model)
     if not lib.requestModel(hash, 10000) then return end
@@ -117,3 +115,4 @@ AddEventHandler("onResourceStop", function(resourceName)
         deleteLightbar(veh)
     end
 end)
+-- built from lightbar.tlua by cfx-lua-ls

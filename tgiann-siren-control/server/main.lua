@@ -5,7 +5,6 @@ local validKeys = {
     [SirenKeys.airManu] = "number",
 }
 
----@type table<string, boolean>
 local lightbarModels = {}
 for _, model in pairs(config.sirenControl.lightbar.models) do
     lightbarModels[model] = true
@@ -15,8 +14,6 @@ local pursuitSync = config.sirenControl.pursuitModeSync
 
 ---Mirrors the main siren tone onto tgiann-pursuitmode.
 ---Tone 1 stays passive, tone 2 -> mode 1, tone 3 -> mode 2, siren off -> passive
----@param veh number
----@param tone number
 local function syncPursuitMode(veh, tone)
     if not pursuitSync.enabled or not IsResourceStarted("tgiann-pursuitmode") then return end
     local modeIndex = math.max(tone - 1, 0)
@@ -59,3 +56,4 @@ RegisterNetEvent("tgiann-siren-control:server:setState", function(netId, key, va
 
     Entity(veh).state:set(key, value, true)
 end)
+-- built from main.tlua by cfx-lua-ls

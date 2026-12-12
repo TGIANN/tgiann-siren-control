@@ -10,8 +10,6 @@ end
 
 ---Tracks a statebag key: mirrors every change locally, optionally calls
 ---onChange(veh, value) for every mirrored change
----@param key string
----@param onChange? fun(veh: number, value: any)
 function VehicleStateManager:track(key, onChange)
     if not self.mirror[key] then
         self.mirror[key] = {}
@@ -28,9 +26,6 @@ function VehicleStateManager:track(key, onChange)
     end
 end
 
----@param key string
----@param veh number
----@param value any
 function VehicleStateManager:apply(key, veh, value)
     self.mirror[key][veh] = value
     local listeners = self.listeners[key]
@@ -39,9 +34,6 @@ function VehicleStateManager:apply(key, veh, value)
     end
 end
 
----@param veh number
----@param key string
----@return any
 function VehicleStateManager:get(veh, key)
     local pool = self.mirror[key]
     return pool and pool[veh]
@@ -50,9 +42,6 @@ end
 ---Requests the server to write the state; updates the mirror optimistically
 ---so per-frame reads settle instantly, the authoritative value lands via the
 ---change handler
----@param veh number
----@param key string
----@param value number|boolean|string|nil
 function VehicleStateManager:set(veh, key, value)
     local pool = self.mirror[key]
     if pool then pool[veh] = value end
@@ -61,7 +50,6 @@ end
 
 ---Clears every tracked key of a vehicle handle; entity handles get recycled,
 ---a new vehicle must not inherit the old one's state
----@param veh number
 function VehicleStateManager:clearVehicle(veh)
     for _, pool in pairs(self.mirror) do
         pool[veh] = nil
@@ -69,3 +57,4 @@ function VehicleStateManager:clearVehicle(veh)
 end
 
 vehicleState = VehicleStateManager:new()
+-- built from vehicleState.tlua by cfx-lua-ls

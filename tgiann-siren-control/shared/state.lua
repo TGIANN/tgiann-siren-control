@@ -8,3 +8,4 @@ SirenKeys = {
     airManu = "siren:manu", ---@type string airhorn/manual state (0 = off, 1 = horn, 2 = manual, 3 = both)
     lightbar = "siren:lightbar", ---@type string attached lightbar model name (string | nil), written by the vehicle's network owner
 }
+-- built from state.tlua by cfx-lua-ls

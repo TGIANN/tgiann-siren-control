@@ -1,11 +1,6 @@
 syncUtilty = {}
 
 ---pcall-wrapped lib.waitFor: returns the value, or nil instead of erroring on timeout
----@generic T
----@param cb fun(): T?
----@param errMessage string
----@param timeout number
----@return T?
 function syncUtilty.waitUntil(cb, errMessage, timeout)
     local ok, value = pcall(lib.waitFor, cb, errMessage, timeout)
     if not ok then
@@ -19,8 +14,6 @@ if not IsDuplicityVersion() then
     ---Vehicle-scoped statebag change listener: resolves the vehicle from the bag
     ---name (waiting shortly because the statebag replay can fire before the entity
     ---is created on this client), validates it, then calls cb(veh, value)
-    ---@param key string
-    ---@param cb fun(veh: number, value: any)
     function syncUtilty.onVehicleState(key, cb)
         AddStateBagChangeHandler(key, "", function(bagName, _, value)
             local veh = syncUtilty.waitUntil(function()
@@ -32,3 +25,4 @@ if not IsDuplicityVersion() then
         end)
     end
 end
+-- built from sync.tlua by cfx-lua-ls

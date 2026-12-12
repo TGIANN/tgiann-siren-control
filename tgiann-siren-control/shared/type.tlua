@@ -1,0 +1,50 @@
+interface SirenInteractionSoundConfig {
+    provider: "auto" | "tgiann-sounds" | "xsound" | "interact-sound"
+    maxDistance: number
+    volume: number
+}
+
+interface SirenControlKeysConfig {
+    toggleLights: string
+    toggleSiren: string
+    cycleTone: string
+    cycleToneUp: string
+    cycleToneDown: string
+    horn: string
+}
+
+interface SirenSoundSet {
+    tone1: string
+    tone2: string
+    tone3: string
+}
+
+interface SirenLightbarConfig {
+    enabled: boolean
+    modIndex: number
+    checkInterval: number
+    collision: boolean
+    models: table<number, string>
+}
+
+interface SirenPursuitModeSyncConfig {
+    enabled: boolean
+    force: boolean
+}
+
+interface SirenControlConfig {
+    disableDistantSirens: boolean
+    modelsWithFireSiren: string[]
+    modelsWithPowercall: string[]
+    interactionSound: SirenInteractionSoundConfig
+    soundCleanupInterval: number
+    stopSirenOnDriverExit: boolean
+    soundSets: table<string, SirenSoundSet>
+    modelSoundSets: table<string, string>
+    lightbar: SirenLightbarConfig
+    pursuitModeSync: SirenPursuitModeSyncConfig
+    cycleToneWithScroll: boolean
+    keys: SirenControlKeysConfig
+}
+
+type SirenSoundPool = "lx" | "manu"
