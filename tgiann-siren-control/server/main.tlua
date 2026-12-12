@@ -25,7 +25,7 @@ local function syncPursuitMode(veh: number, tone: number)
     end)
 end
 
-RegisterNetEvent("tgiann-siren-control:server:setState", function(netId, key, value)
+RegisterNetEvent("tgiann-siren-control:server:setState", function(netId: any, key: any, value: any)
     local src = source
     if type(netId) ~= "number" then return end
 
