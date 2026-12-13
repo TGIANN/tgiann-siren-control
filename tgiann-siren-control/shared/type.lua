@@ -48,4 +48,7 @@
 
 
 
+
+--- the client asks the server to write a vehicle's state (the server checks it)
+
 -- built from type.tlua by cfx-lua-ls

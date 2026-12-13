@@ -48,3 +48,6 @@ interface SirenControlConfig {
 }
 
 type SirenSoundPool = "lx" | "manu"
+
+--- the client asks the server to write a vehicle's state (the server checks it)
+declare event 'tgiann-siren-control:server:setState'(netId: integer, key: string, value?: number | boolean | string)
