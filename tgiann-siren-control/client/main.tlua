@@ -1,3 +1,4 @@
+---@diagnostic disable-next-line: lowercase-global -- the script's shared client state, as in every tgiann script
 client = {
     sentManu = 0,
     manuMuteActive = false,

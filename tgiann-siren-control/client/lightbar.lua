@@ -69,7 +69,7 @@ end)
 
 -- Owner side: publishes the lightbar model from the tuning mod slot
 SetInterval(function()
-    local playerId = PlayerId()
+    local playerId = cache.playerId
     for _, veh in ipairs(GetGamePool("CVehicle")) do
         if GetVehicleClass(veh) == 18
             and NetworkGetEntityIsNetworked(veh)

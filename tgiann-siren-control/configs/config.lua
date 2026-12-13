@@ -1,3 +1,4 @@
+---@diagnostic disable: lowercase-global -- tgiann-lib's globals, as in every tgiann script
 tgiLibExports = exports["tgiann-lib"]
 config = tgiLibExports:getConfig()
 
