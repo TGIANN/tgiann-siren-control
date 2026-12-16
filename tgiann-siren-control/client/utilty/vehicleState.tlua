@@ -1,7 +1,14 @@
----@class VehicleStateManager : OxClass
----@field mirror table<string, table<number, any>>
----@field listeners table<string, fun(veh: number, value: any)[]>
-local VehicleStateManager = Class("VehicleStateManager")
+interface VehicleStateManager extends OxClass {
+    mirror: table<string, table<number, any>>,
+    listeners: table<string, fun(veh: number, value: any)[]>,
+    constructor: fun(self: VehicleStateManager),
+    track: fun(self: VehicleStateManager, key: string, onChange?: fun(veh: number, value: any)),
+    apply: fun(self: VehicleStateManager, key: string, veh: number, value: any),
+    get: fun(self: VehicleStateManager, veh: number, key: string): any,
+    set: fun(self: VehicleStateManager, veh: number, key: string, value: number|boolean|string|nil),
+    clearVehicle: fun(self: VehicleStateManager, veh: number),
+}
+local VehicleStateManager = Class("VehicleStateManager") as VehicleStateManager
 
 function VehicleStateManager:constructor()
     self.mirror = {}

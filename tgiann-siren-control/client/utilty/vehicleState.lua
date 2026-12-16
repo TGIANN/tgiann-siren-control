@@ -1,6 +1,13 @@
----@class VehicleStateManager : OxClass
----@field mirror table<string, table<number, any>>
----@field listeners table<string, fun(veh: number, value: any)[]>
+
+
+
+
+
+
+
+
+
+
 local VehicleStateManager = Class("VehicleStateManager")
 
 function VehicleStateManager:constructor()
