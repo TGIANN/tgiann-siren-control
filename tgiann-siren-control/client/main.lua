@@ -1,5 +1,4 @@
----@diagnostic disable-next-line: lowercase-global -- the script's shared client state, as in every tgiann script
-client = {
+local client = {
     sentManu = 0,
     manuMuteActive = false,
     manuMuteTone = 0,
@@ -8,6 +7,7 @@ client = {
 local keys = config.sirenControl.keys
 
 ---Returns the emergency vehicle the player is currently driving, or false
+---@return number|false
 local function getDrivenEmergencyVehicle()
     local veh = cache.seat == -1 and cache.vehicle
     if not veh or GetVehicleClass(veh) ~= 18 or editable.isControlBlocked() then return false end
@@ -16,6 +16,8 @@ end
 
 ---Steps the siren tone (1-3, wrapping). Only works while the siren is running.
 --- `delta`: 1 = next tone, -1 = previous tone
+---@param veh number
+---@param delta number
 local function changeTone(veh, delta)
     local lxState = vehicleState:get(veh, SirenKeys.lx) or 0
     if lxState < 1 or not IsVehicleSirenOn(veh) then return end
@@ -27,9 +29,12 @@ end
 local SCROLL_MANU_MS = 400 -- one wheel tick keeps the manual siren alive this long
 local scrollManuUntil = 0
 
+---@type { toggleLights?: CKeybind, toggleSiren?: CKeybind, cycleToneUp?: CKeybind, cycleToneDown?: CKeybind, cycleTone?: CKeybind, horn?: CKeybind }
 local keybinds = {}
 
 ---Wheel input; mirrors the key: tone step while the siren runs, manual siren while it is off
+---@param veh number
+---@param delta number
 local function onScroll(veh, delta)
     if (vehicleState:get(veh, SirenKeys.lx) or 0) < 1 then
         scrollManuUntil = GetGameTimer() + SCROLL_MANU_MS
@@ -124,6 +129,7 @@ keybinds.horn = lib.addKeybind({
     disabled = true,
 })
 
+---@param disabled boolean
 local function setKeybindsDisabled(disabled)
     for _, keybind in pairs(keybinds) do
         keybind:disable(disabled)
@@ -131,6 +137,9 @@ local function setKeybindsDisabled(disabled)
 end
 
 ---Turns a siren state off with the frontend nav beep
+---@param veh number
+---@param key string
+---@param value number|boolean
 local function resetStateWithBeep(veh, key, value)
     PlaySoundFrontend(-1, "NAV_UP_DOWN", "HUD_FRONTEND_DEFAULT_SOUNDSET", true)
     vehicleState:set(veh, key, value)
@@ -138,6 +147,7 @@ end
 
 ---Per-frame housekeeping while driving an emergency vehicle: control blocks,
 ---radio off, lights-off auto reset and the hold-based airhorn/manual state
+---@param veh number
 local function handleEmergencyVehicle(veh)
     DisableControlAction(0, 86, true) -- INPUT_VEH_HORN
     DisableControlAction(0, 81, true) -- INPUT_VEH_NEXT_RADIO
@@ -194,6 +204,7 @@ end
 local driverLoopActive = false
 
 ---Per-frame control loop; only alive while the player is driving
+---@param veh number|false
 local function startDriverLoop(veh)
     if driverLoopActive or not veh then return end
     driverLoopActive = true
@@ -244,4 +255,3 @@ if config.sirenControl.disableDistantSirens then
         DistantCopCarSirens(false)
     end, 100)
 end
--- built from main.tlua by cfx-lua-ls

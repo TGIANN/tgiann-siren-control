@@ -2,16 +2,18 @@
 -- and attaches it to vehicles in scope. Only the model name replicates via the
 -- vehicle statebag (published by the network owner from the tuning mod), so no
 -- client ever waits on network spawns, entity streaming or ownership requests.
-lightbarUtilty = { lightbars = {} }
+--- vehicle handle -> local lightbar (read by vehicle.lua, so it exists even with lightbars off)
+---@type table<number, { entity: number, model: string }>
+lightbars = {}
 
 if not config.sirenControl.lightbar.enabled then return end
 
 local lightbarConfig = config.sirenControl.lightbar
---- vehicle handle -> local lightbar
-local lightbars = lightbarUtilty.lightbars
 --- vehicle handle -> spawn generation, invalidates stale spawns
+---@type table<number, number>
 local spawnGen = {}
 
+---@param veh number
 local function deleteLightbar(veh)
     local record = lightbars[veh]
     if not record then return end
@@ -21,6 +23,9 @@ end
 
 ---Spawns the local lightbar and attaches it; the model streams per client,
 ---nothing here touches the network
+---@param veh number
+---@param model string
+---@param gen number
 local function spawnLightbar(veh, model, gen)
     local hash = joaat(model)
     if not lib.requestModel(hash, 10000) then return end
@@ -115,4 +120,3 @@ AddEventHandler("onResourceStop", function(resourceName)
         deleteLightbar(veh)
     end
 end)
--- built from lightbar.tlua by cfx-lua-ls

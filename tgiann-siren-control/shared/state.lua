@@ -4,8 +4,7 @@
 -- Statebag values replay automatically when a vehicle enters scope, so late
 -- joiners and players driving into range need no extra sync.
 SirenKeys = {
-    lx = "siren:lx", -- main siren tone (0 = off, 1-3 = tone)
-    airManu = "siren:manu", -- airhorn/manual state (0 = off, 1 = horn, 2 = manual, 3 = both)
-    lightbar = "siren:lightbar", -- attached lightbar model name (string | nil), written by the vehicle's network owner
+    lx = "siren:lx" --[[@as string]], -- main siren tone (0 = off, 1-3 = tone)
+    airManu = "siren:manu" --[[@as string]], -- airhorn/manual state (0 = off, 1 = horn, 2 = manual, 3 = both)
+    lightbar = "siren:lightbar" --[[@as string]], -- attached lightbar model name (string | nil), written by the vehicle's network owner
 }
--- built from state.tlua by cfx-lua-ls

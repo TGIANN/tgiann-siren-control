@@ -1,7 +1,7 @@
 fx_version "cerulean"
 games { "gta5", "gta5enhanced" }
 lua54 "yes"
-version "1.2.0"
+version "1.2.1"
 
 dependencies {
     "ox_lib",
@@ -24,8 +24,14 @@ shared_scripts {
 }
 
 client_scripts {
-    "client/utilty/*.lua",
-    "client/*.lua",
+    -- in this order: each file imports from the ones above it
+    "client/utilty/vehicleState.lua",
+    "client/lightbar.lua",
+    "client/utilty/vehicle.lua",
+    "client/editable.lua",
+    "client/main.lua",
+    "client/sounds.lua",
+    "client/exports.lua",
 }
 
 server_scripts {

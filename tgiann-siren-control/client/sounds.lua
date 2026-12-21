@@ -3,10 +3,14 @@
 -- single apply path for the driver and everyone around them.
 
 --- soundId per vehicle handle
+---@type table<SirenSoundPool, table<number, number>>
 local soundIds = { lx = {}, manu = {} }
 --- last applied state per vehicle handle
+---@type table<SirenSoundPool, table<number, number>>
 local applied = { lx = {}, manu = {} }
 
+---@param pool SirenSoundPool
+---@param veh number
 local function stopSound(pool, veh)
     local soundId = soundIds[pool][veh]
     if not soundId then return end
@@ -15,12 +19,17 @@ local function stopSound(pool, veh)
     soundIds[pool][veh] = nil
 end
 
+---@param pool SirenSoundPool
+---@param veh number
+---@param soundName string
 local function playSound(pool, veh, soundName)
     local soundId = GetSoundId()
     soundIds[pool][veh] = soundId
     PlaySoundFromEntity(soundId, soundName, veh, false, 0, 0)
 end
 
+---@param veh number
+---@param newState number
 local function applyLxSiren(veh, newState)
     if applied.lx[veh] == newState then return end
     stopSound("lx", veh)
@@ -44,6 +53,8 @@ local function applyLxSiren(veh, newState)
     applied.lx[veh] = newState
 end
 
+---@param veh number
+---@param newState number
 local function applyAirManu(veh, newState)
     if applied.manu[veh] == newState then return end
     stopSound("manu", veh)
@@ -77,4 +88,3 @@ SetInterval(function()
         end
     end
 end, config.sirenControl.soundCleanupInterval)
--- built from sounds.tlua by cfx-lua-ls
